@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
+import { readingLabel } from '../../data/reading-time';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
@@ -27,7 +28,7 @@ const crumbs = [{ name: 'Blog', href: '/blog/' }];
         <a class="card post" href={`/blog/${p.id}/`}>
           {(p.data.video || p.data.image) && <img src={p.data.video ? `https://i.ytimg.com/vi/${p.data.video}/mqdefault.jpg` : p.data.image} width="320" height="180" alt="" loading="lazy" />}
           {p.data.video && <span class="hand">▶ with Courtney’s video</span>}
-          <time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time>
+          <p class="meta"><time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time> <span aria-hidden="true">·</span> <span>{readingLabel([p.body ?? '', ...p.data.faqs.map((f) => `${f.q} ${f.a}`)].join(' '))}</span></p>
           <h2 class="t">{p.data.title}</h2>
           <p>{p.data.description}</p>
           <span class="more">Read article →</span>
@@ -38,7 +39,7 @@ const crumbs = [{ name: 'Blog', href: '/blog/' }];
   <CtaBand />
 </Base>
 <style>
-  time { font-size: .95rem; color: var(--ink-soft); margin-bottom: .5rem; }
+  .meta { margin: 0 0 .5rem; font-size: .95rem; color: var(--ink-soft); }
   .t { font-size: 1.35rem; }
   .post img { width: calc(100% + 56px); max-width: none; margin: -28px -28px 1rem; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px 16px 0 0; }
   .post .hand { font-size: 1.3rem; }

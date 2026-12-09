@@ -8,6 +8,7 @@ import { getCollection, render } from 'astro:content';
 import Faq from '../../components/Faq.astro';
 import { articleSchema, faqSchema } from '../../data/schema';
 import { SITE, VIDEOS } from '../../data/site';
+import { readingLabel } from '../../data/reading-time';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -23,6 +24,8 @@ const crumbs = [{ name: 'Blog', href: '/blog/' }, { name: d.title, href: path }]
 const video = d.video ? VIDEOS.find((v) => v.id === d.video) : undefined;
 const image = d.image ?? (d.video ? `https://i.ytimg.com/vi/${d.video}/hqdefault.jpg` : undefined);
 const more = all.filter((p) => p.id !== post.id && p.data.video).slice(0, 3);
+// Reading time counts the article text plus its FAQ answers, which show on the page too.
+const readTime = readingLabel([post.body ?? '', ...d.faqs.map((f) => `${f.q} ${f.a}`)].join(' '));
 
 const schema: Record<string, unknown>[] = [articleSchema({ title: d.title, description: d.description, path, published: d.published, updated: d.updated, image, byTeam: d.author === 'team' })];
 if (d.faqs.length) schema.push(faqSchema(d.faqs));
@@ -44,12 +47,12 @@ if (d.faqs.length) schema.push(faqSchema(d.faqs));
     {d.author === 'team' ? (
       <div class="byline">
         <img class="team" src="/images/logo-registered-small.png" width="56" height="56" alt="" />
-        <p>By the <a href="/about/">Senior and Living Today</a> team<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time></p>
+        <p>By the <a href="/about/">Senior and Living Today</a> team<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time> <span class="rt" aria-hidden="true">·</span> <span class="rt">{readTime}</span></p>
       </div>
     ) : (
       <div class="byline">
         <img src="/images/courtney-portrait.webp" width="56" height="56" alt="" />
-        <p>By <a href="/about/" rel="author">{SITE.founder.name}</a>, the caregiver’s caregiver<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time></p>
+        <p>By <a href="/about/" rel="author">{SITE.founder.name}</a>, the caregiver’s caregiver<br /><time datetime={d.published.toISOString()}>{fmt(d.published)}</time> <span class="rt" aria-hidden="true">·</span> <span class="rt">{readTime}</span></p>
       </div>
     )}
   </PageHero>
