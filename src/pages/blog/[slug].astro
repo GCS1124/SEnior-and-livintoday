@@ -64,7 +64,7 @@ if (d.faqs.length) schema.push(faqSchema(d.faqs));
           <Video id={d.video} title={video?.title ?? d.title} length={video?.length} large />
         </div>
       )}
-      {!d.video && d.image && <div class="prose"><Photo src={d.image} alt={d.imageAlt ?? ''} width={1200} height={800} eager /></div>}
+      {!d.video && d.image && <div class="prose"><Photo class="post-banner" src={d.image} alt={d.imageAlt ?? ''} width={1200} height={800} eager /></div>}
       <div class="prose"><Content /></div>
       {d.author === 'team' ? (
       <aside class="author prose">
@@ -116,4 +116,9 @@ if (d.faqs.length) schema.push(faqSchema(d.faqs));
   .author p { margin: 0 0 .4rem; }
   @media (max-width: 560px) { .author { flex-direction: column; } }
   .card .hand { font-size: 1.4rem; margin-bottom: .4rem; }
+  /* Phones: article banner runs edge to edge (no frame, cancels the .wrap side padding). */
+  @media (max-width: 640px) {
+    :global(.photo.post-banner) { margin: 0 -20px 1.75rem; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+    :global(.photo.post-banner img) { display: block; border-radius: 0; }
+  }
 </style>
