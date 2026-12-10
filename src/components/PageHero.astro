@@ -1,9 +1,9 @@
 ---
 interface Crumb { name: string; href: string }
-interface Props { title: string; kicker?: string; lead?: string; breadcrumbs?: Crumb[] }
-const { title, kicker, lead, breadcrumbs = [] } = Astro.props;
+interface Props { title: string; kicker?: string; lead?: string; breadcrumbs?: Crumb[]; compact?: boolean }  // compact: short editorial intro (no circle, no wave)
+const { title, kicker, lead, breadcrumbs = [], compact = false } = Astro.props;
 ---
-<section class="page-hero">
+<section class:list={['page-hero', { compact }]}>
   <div class="wrap">
     {breadcrumbs.length > 0 && (
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,5 +21,11 @@ const { title, kicker, lead, breadcrumbs = [] } = Astro.props;
     <slot />
   </div>
 </section>
-<svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v18c-120 22-260 30-420 18S700 2 540 10 220 44 0 30z" fill="var(--peach)"/></svg>
-<style>.wave { margin-top: -1px; }</style>
+{!compact && <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v18c-120 22-260 30-420 18S700 2 540 10 220 44 0 30z" fill="var(--peach)"/></svg>}
+<style>
+  .wave { margin-top: -1px; }
+  .page-hero.compact { padding: 22px 0 26px; background: var(--blue-pale); border-bottom: 1px solid var(--line); }
+  .page-hero.compact :global(.breadcrumbs) { margin-bottom: .6rem; font-size: .9rem; }
+  .page-hero.compact h1 { max-width: none; margin: 0 0 .35rem; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.35rem); line-height: 1.15; }
+  .page-hero.compact .lead { margin: 0; font-size: 1.06rem; max-width: 70ch; }
+</style>

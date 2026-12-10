@@ -25,6 +25,7 @@ export interface Edition {
   comingSoon?: string;
   buy: { url: string; label: string; primary?: boolean }[];
   page?: string;         // its own page on this site, if any
+  sample?: string;       // free "Download Sample PDF" (a few preview pages only; built by scripts/build-sample-pdfs.py)
 }
 
 const P = '/images/planners';
@@ -88,6 +89,7 @@ const MILITARY_SECTIONS: Section[] = [
 export const EDITIONS: Edition[] = [
   {
     key: 'first',
+    sample: '/downloads/samples/living-legacy-planner-1st-edition-sample.pdf',
     name: '1st Edition',
     title: 'The Living Legacy Planner',
     chip: '1st Edition · The original',
@@ -113,6 +115,7 @@ export const EDITIONS: Edition[] = [
   },
   {
     key: 'second',
+    sample: '/downloads/samples/living-legacy-planner-2nd-edition-color-sample.pdf',
     name: '2nd Edition · Color',
     title: 'The Living Legacy Planner: Color Edition (2nd Edition)',
     chip: '2nd Edition · Full color',
@@ -150,6 +153,7 @@ export const EDITIONS: Edition[] = [
   },
   {
     key: 'military',
+    sample: '/downloads/samples/living-legacy-planner-military-edition-sample.pdf',
     name: 'Military Edition',
     title: 'The Living Legacy Planner: Military Deployment & Family Readiness Edition',
     chip: 'Newest edition · Military families',
@@ -233,6 +237,7 @@ export const edition = (key: Edition['key']) => EDITIONS.find((e) => e.key === k
 // The Daily Bloom (not a Living Legacy Planner edition, but previewed the same way on the Books page).
 export const DAILY_BLOOM: Edition = {
   key: 'bloom',
+  sample: '/downloads/samples/daily-bloom-life-balance-guide-sample.pdf',
   name: 'The Daily Bloom',
   title: 'The Daily Bloom: A Life Balance Guide',
   chip: 'Daily guide · Wellness',
@@ -288,6 +293,7 @@ const DEAL_SECTIONS: Section[] = [
 ];
 export const SEAL_THE_DEAL: Edition = {
   key: 'deal',
+  sample: '/downloads/samples/seal-the-deal-buyers-journal-sample.pdf',
   name: 'Seal the Deal',
   title: 'Seal the Deal Buyers Journal',
   chip: 'Home buying journal',

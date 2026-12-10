@@ -95,7 +95,7 @@ export const MENU: MenuItem[] = [
     ],
   },
   {
-    href: '/help/', label: 'Senior Living Resources', icon: '🧭', match: ['/help/', '/find-help/', '/guides/', '/resources/', '/blog/', '/services/'],
+    href: '/help/', label: 'Senior Living Resources', icon: '🧭', match: ['/help/', '/find-help/', '/guides/', '/resources/', '/services/'],
     links: [
       { href: '/help/', label: 'What do I do when…?', note: 'Courtney’s advice for real situations' },
       { href: '/find-help/', label: 'Find help near me', note: 'Doctors, lawyers & Medicare help by ZIP' },
@@ -114,6 +114,7 @@ export const MENU: MenuItem[] = [
       { href: '/community/', label: 'Free online community', note: 'Discussions with people who’ve been there' },
     ],
   },
+  { href: '/blog/', label: 'Blog', icon: '📰', match: ['/blog/'] },
   {
     href: '/gifts/', label: 'Shop', icon: '🛍️', match: ['/gifts/'],
     links: [

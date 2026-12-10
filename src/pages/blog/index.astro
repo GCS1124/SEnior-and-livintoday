@@ -5,9 +5,14 @@ import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { readingLabel } from '../../data/reading-time';
 
+// Blog library: one URL (/blog/) lists every article, newest first. The first PER_PAGE cards
+// show at once and "Load more articles" reveals the next PER_PAGE. Every card is in the HTML,
+// so all articles stay crawlable from this page and there are no duplicate paginated URLs;
+// without JavaScript every card is simply shown.
+const PER_PAGE = 6;
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const crumbs = [{ name: 'Blog', href: '/blog/' }];
 ---
 <Base
@@ -17,30 +22,90 @@ const crumbs = [{ name: 'Blog', href: '/blog/' }];
   schema={[{ '@type': 'Blog', name: 'Senior and Living Today Blog', url: 'https://www.seniorandlivingtoday.com/blog/', publisher: { '@id': 'https://www.seniorandlivingtoday.com/#organization' } }]}
 >
   <PageHero
-    title="The Senior and Living Today blog"
-    kicker="Stay informed, stay inspired"
+    compact
+    title="The Senior and Living Today Blog"
     lead="Straight talk from Courtney on hospital stays, Medicare, home safety, money, planning ahead and everyday life after 55."
     breadcrumbs={crumbs}
   />
-  <section class="section">
-    <div class="wrap grid grid-2">
-      {posts.map((p) => (
-        <a class="card post" href={`/blog/${p.id}/`}>
-          {(p.data.video || p.data.image) && <img src={p.data.video ? `https://i.ytimg.com/vi/${p.data.video}/mqdefault.jpg` : p.data.image} width="320" height="180" alt="" loading="lazy" />}
-          {p.data.video && <span class="hand">▶ with Courtney’s video</span>}
-          <p class="meta"><time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time> <span aria-hidden="true">·</span> <span>{readingLabel([p.body ?? '', ...p.data.faqs.map((f) => `${f.q} ${f.a}`)].join(' '))}</span></p>
-          <h2 class="t">{p.data.title}</h2>
-          <p>{p.data.description}</p>
-          <span class="more">Read article →</span>
-        </a>
-      ))}
+  <section class="library" aria-labelledby="latest">
+    <div class="wrap">
+      <h2 id="latest" class="lib-head">Latest articles <span>{posts.length} articles</span></h2>
+      <ul class="posts" data-posts data-per={PER_PAGE}>
+        {posts.map((p, i) => (
+          <li>
+            <a class="post" href={`/blog/${p.id}/`}>
+              <div class="thumb">
+                {(p.data.video || p.data.image) ? (
+                  <img src={p.data.video ? `https://i.ytimg.com/vi/${p.data.video}/mqdefault.jpg` : p.data.image} width="480" height="270" alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+                ) : <span class="ph" aria-hidden="true"></span>}
+                {p.data.video && <span class="tag">▶ Video</span>}
+              </div>
+              <div class="body">
+                <span class="meta"><time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time><span aria-hidden="true"> · </span>{readingLabel([p.body ?? '', ...p.data.faqs.map((f) => `${f.q} ${f.a}`)].join(' '))}</span>
+                <h3 class="t">{p.data.title}</h3>
+                <p class="d">{p.data.description}</p>
+                <span class="more">Read article <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="lib-more" data-more hidden>
+        <p class="lib-count" aria-live="polite" data-count></p>
+        <button type="button" class="btn btn-outline" data-more-btn>Load more articles</button>
+      </div>
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  .meta { margin: 0 0 .5rem; font-size: .95rem; color: var(--ink-soft); }
-  .t { font-size: 1.35rem; }
-  .post img { width: calc(100% + 56px); max-width: none; margin: -28px -28px 1rem; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px 16px 0 0; }
-  .post .hand { font-size: 1.3rem; }
+  .library { padding: 32px 0 64px; }
+  .lib-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--blue-ink); font-size: 1.2rem; letter-spacing: .01em; color: var(--blue-ink); }
+  .lib-head span { font: 400 .92rem var(--font-body); color: var(--ink-soft); }
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; } }
+  .posts > li { display: flex; }
+  .posts > li[hidden] { display: none; }
+  .post { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 1px 2px rgba(20,33,61,.05); transition: border-color .15s ease, box-shadow .15s ease; }
+  .post:hover, .post:focus-visible { border-color: #b9c7db; box-shadow: 0 8px 22px rgba(20,33,61,.10); }
+  .thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--blue-pale); border-bottom: 3px solid var(--yellow); }
+  .thumb img, .thumb .ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 4px; background: var(--blue-ink); color: #fff; font: 600 .78rem var(--font-head); }
+  .body { display: flex; flex-direction: column; flex: 1; padding: 14px 18px 16px; }
+  .meta { display: block; font-size: .84rem; color: var(--ink-soft); letter-spacing: .01em; }
+  .t { margin: .35rem 0 .4rem; font-size: 1.12rem; line-height: 1.32; color: var(--blue-ink); }
+  .post:hover .t { color: var(--blue); }
+  .d { margin: 0; font-size: .97rem; line-height: 1.5; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .more { margin-top: auto; padding-top: 12px; font: 600 .95rem var(--font-head); color: var(--blue); }
+  .post:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+  .lib-more { display: grid; justify-items: center; gap: 10px; margin-top: 30px; }
+  .lib-more[hidden] { display: none; }
+  .lib-count { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+  .lib-more .btn { min-width: 240px; }
 </style>
+<script>
+  // "Load more": show the first N cards, then N more per click. Focus moves to the first new card.
+  const list = document.querySelector<HTMLUListElement>('[data-posts]');
+  const more = document.querySelector<HTMLElement>('[data-more]');
+  if (list && more) {
+    const per = Number(list.dataset.per) || 6;
+    const items = [...list.children] as HTMLLIElement[];
+    const count = more.querySelector<HTMLElement>('[data-count]')!;
+    const btn = more.querySelector<HTMLButtonElement>('[data-more-btn]')!;
+    let shown = Math.min(per, items.length);
+    const render = () => {
+      items.forEach((li, i) => { li.hidden = i >= shown; });
+      count.textContent = `Showing ${shown} of ${items.length} articles`;
+      more.hidden = items.length <= per;
+      btn.hidden = shown >= items.length;
+    };
+    btn.addEventListener('click', () => {
+      const first = shown;
+      shown = Math.min(shown + per, items.length);
+      render();
+      items[first]?.querySelector<HTMLAnchorElement>('a')?.focus();
+    });
+    render();
+  }
+</script>

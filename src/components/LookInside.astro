@@ -17,12 +17,15 @@ import type { Edition } from '../data/planners';
 //   flip — realistic page turn in two-page view (the page lifts and swings over the spine)
 //   zoom — a Zoom button on every page that opens it full screen, with zoom, pan and page stepping
 //   belowFold — the reader sits well down the page: don't load its first pages eagerly
-interface Props { editions: Edition[]; initial?: Edition['key']; title?: string; intro?: string; flip?: boolean; zoom?: boolean; id?: string; belowFold?: boolean }
-const { editions, initial = editions[0].key, title = 'Look inside the planner', intro = 'Turn the pages and read a little. When you’re ready, order your own copy.', flip = false, zoom = false, id = 'look-inside', belowFold = false } = Astro.props;  // id: only needed when a page shows more than one reader
+//   samples — show the edition's "Download Sample PDF" link (edition.sample) under the book
+import fs from 'node:fs';
+interface Props { samples?: boolean; editions: Edition[]; initial?: Edition['key']; title?: string; intro?: string; flip?: boolean; zoom?: boolean; id?: string; belowFold?: boolean }
+const { samples = false, editions, initial = editions[0].key, title = 'Look inside the planner', intro = 'Turn the pages and read a little. When you’re ready, order your own copy.', flip = false, zoom = false, id = 'look-inside', belowFold = false } = Astro.props;  // id: only needed when a page shows more than one reader
 // Buy buttons: links to a section on the same page (#…) stay in this tab.
 const ext = (url: string) => (url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' });
 const buyLabel = (b: { url: string; label: string }) => (b.url.startsWith('#') ? b.label : `🛒 ${b.label} ↗`);
 const dims = (p: { src: string; w?: number; h?: number }) => (p.w && p.h ? { width: p.w, height: p.h } : p.src.includes('/page-') ? { width: 1000, height: 1304 } : { width: 900, height: 1260 });
+const pdfInfo = (url: string) => { try { const b = fs.statSync(`public${url}`).size; return `PDF, ${(b / 1048576).toFixed(1)} MB`; } catch { return 'PDF'; } };
 const sectionsOpen = (e: Edition) => e.locked?.sections.filter((s) => s.open).length ?? 0;
 ---
 <section class="section li" id={id} data-look data-flip={flip ? '' : undefined} data-zoom={zoom ? '' : undefined} aria-labelledby={`${id}-title`}>
@@ -93,6 +96,15 @@ const sectionsOpen = (e: Edition) => e.locked?.sections.filter((s) => s.open).le
             <button type="button" class="li-nav li-next" aria-label="Next pages"><span aria-hidden="true">›</span></button>
           </div>
           <p class="li-count" aria-live="polite">Page 1 of {total}: {e.pages[0].label}</p>
+          {samples && e.sample && (
+            <div class="li-sample">
+              <p><strong>Want to see more before purchasing?</strong> Download a complimentary preview of selected pages.</p>
+              <a class="btn btn-outline li-sample-btn" href={e.sample} download type="application/pdf">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                Download Sample PDF<span class="sr-only">: {e.title}</span> <small>({pdfInfo(e.sample)})</small>
+              </a>
+            </div>
+          )}
           <div class="li-texts">
             {e.pages.map((p, i) => p.text && (
               <details class="li-text" data-i={i}>
@@ -126,6 +138,11 @@ const sectionsOpen = (e: Edition) => e.locked?.sections.filter((s) => s.open).le
   .li-edbtn img { width: 44px; height: auto; border-radius: 4px; box-shadow: 0 3px 8px rgba(20,33,61,.25); }
   .li-edbtn:hover { border-color: var(--yellow); }
   .li-edbtn[aria-pressed='true'] { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--yellow); }
+  .li-sample { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: .4rem auto 1rem; padding: 14px 18px; max-width: 760px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--yellow); border-radius: 10px; }
+  .li-sample p { margin: 0; flex: 1 1 300px; font-size: 1rem; color: var(--ink); }
+  .li-sample strong { color: var(--blue-ink); }
+  .li-sample-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; white-space: nowrap; }
+  .li-sample-btn small { font: 400 .85rem var(--font-body); opacity: .8; }
   .li-title { margin: 1rem 0 .6rem; font-size: 1.1rem; color: var(--blue-ink); }
   .li-chip { display: inline-block; margin-left: 6px; padding: 3px 12px; border-radius: 999px; background: var(--yellow-soft); border: 1px solid var(--yellow); font: 700 .85rem var(--font-head); color: var(--blue-ink); vertical-align: middle; }
 
