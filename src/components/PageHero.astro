@@ -28,4 +28,12 @@ const { title, kicker, lead, breadcrumbs = [], compact = false } = Astro.props;
   .page-hero.compact :global(.breadcrumbs) { margin-bottom: .6rem; font-size: .9rem; }
   .page-hero.compact h1 { max-width: none; margin: 0 0 .35rem; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.35rem); line-height: 1.15; }
   .page-hero.compact .lead { margin: 0; font-size: 1.06rem; max-width: 70ch; }
+  .page-hero.compact .wrap { max-width: 1440px; }  /* lines up with the wide blog grid below it */
+  /* Laptops and desktops: a slim intro so the reader reaches the articles straight away. */
+  @media (min-width: 1024px) {
+    .page-hero.compact { padding: 10px 0 12px; }
+    .page-hero.compact :global(.breadcrumbs) { margin-bottom: .15rem; font-size: .85rem; }
+    .page-hero.compact h1 { font-size: 1.7rem; margin-bottom: .1rem; }
+    .page-hero.compact .lead { font-size: 1rem; line-height: 1.45; max-width: none; }
+  }
 </style>
