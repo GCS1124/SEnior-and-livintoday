@@ -52,7 +52,7 @@ export const SITE = {
     'https://www.saltonlinestore.com/',
   ] as string[],
   googleSiteVerification: 'zLgpDEql5kDLxL85EBEouKliix6pk1aeeaFPJYE9w0w',
-  ga4Id: '',
+  ga4Id: 'G-EYXG4H9MKV',
 };
 
 export const NAV = [
