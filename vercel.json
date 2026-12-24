@@ -184,12 +184,12 @@
       "permanent": false
     },
     {
-      "source": "/products/((?!.*restraint).*(?:arthritis|adult-bib|magnif|hearing-aid|can-opener|bottle-opener).*)",
+      "source": "/products/((?!.*restraint).*(?:arthritis|adult-bib|magnif|hearing-aid).*)",
       "destination": "https://www.saltonlinestore.com/collections/senior-living-solutions",
       "permanent": false
     },
     {
-      "source": "/products/((?!.*restraint).*(?:cookware|pots-and-pans|kitchen|pot-lid|food-tong).*)",
+      "source": "/products/((?!.*restraint).*(?:cookware|pots-and-pans|kitchen|pot-lid|food-tong|can-opener|bottle-opener).*)",
       "destination": "https://www.saltonlinestore.com/collections/kitchen-gadgets",
       "permanent": false
     },

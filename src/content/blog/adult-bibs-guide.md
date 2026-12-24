@@ -14,7 +14,7 @@ Shaky hands, a new medication, arthritis, a stroke, or simply a favorite white s
 
 ## Why people love a good bib
 
-Our adult bibs are one of the most re-ordered items at the SALT Online Store. One customer told us he’s a pipe smoker who bought **at least 25 different bibs from different companies** to find the best one. Another wrote that our bib with the crumb catcher protects his nice shirts while he smokes his pipes, and since using it he hasn’t burned a single shirt.
+Our adult bibs were one of the most re-ordered items at the SALT Online Store. One customer told us he’s a pipe smoker who bought **at least 25 different bibs from different companies** to find the best one. Another wrote that our bib with the crumb catcher protects his nice shirts while he smokes his pipes, and since using it he hasn’t burned a single shirt.
 
 That’s the point: the right bib simply lets you get on with your day.
 

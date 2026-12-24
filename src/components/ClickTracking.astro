@@ -7,7 +7,7 @@
 ---
 <script>
   type W = Window & { dataLayer?: unknown[] };
-  // The GA snippet keeps gtag() private to its own script, so queue events the same way it does.
+  // Queue events the way the GA snippet does, so this works whether or not gtag() is global.
   // GA only reads real `arguments` objects, not arrays.
   function send(..._args: unknown[]) { (window as W).dataLayer?.push(arguments); }
 
@@ -16,6 +16,9 @@
     if (!a) return;
     if (a.protocol === 'tel:') send('event', 'phone_click');
     else if (a.hostname === 'calendly.com') send('event', 'book_call_click', { link_path: a.pathname });
-    else if (a.hash.startsWith('#look-')) send('event', 'planner_preview_open', { edition: a.dataset.lookEdition || 'default' });
+    else if (a.hash.startsWith('#look-')) {
+      const book = a.dataset.lookEdition || a.hash.slice('#look-'.length);
+      send('event', 'planner_preview_open', { edition: book === 'inside' ? 'default' : book });
+    }
   });
 </script>
