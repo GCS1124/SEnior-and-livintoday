@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:seo": "node scripts/seo-check.mjs"
+    "check:seo": "node scripts/seo-check.mjs",
+    "check:store": "node scripts/check-store-links.mjs"
   },
   "engines": {
     "node": ">=22"

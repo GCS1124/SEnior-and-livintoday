@@ -48,6 +48,7 @@ A chat helper on every page (bottom-right button, the header button and the home
 
 - **Planners and books → Amazon** (trusted checkout and shipping): `BOOKS` in `src/data/site.ts`.
 - **Gifts and everyday helpers → SALT Online Store**: `GIFTS` in `src/data/site.ts` (reading glasses, neck pillow…). Items the store no longer sells carry `hidden: true` and stay off every page; delete it to bring one back. Product photos are in `public/images/shop/`.
+- **Products recommended in articles**: `src/data/store-map.ts`, the one map of links from this site to the store. Run `npm run build && npm run check:store` to find items the store no longer sells.
 - **E-planners, e-greeting cards, e-wishes → SALT Online Store**: `EPRODUCTS`, all hidden since December 2026 because the store has no digital products. Add new ones there as they launch.
 - Every store link carries `utm_source=seniorandlivingtoday`, so the store's analytics show sales and visits that came from this site.
 
