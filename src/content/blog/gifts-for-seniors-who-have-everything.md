@@ -16,11 +16,10 @@ Here’s how I think about gifts for the seniors in your life.
 
 - **A heated hand massager.** Gentle warmth and air compression for stiff, achy hands in the morning.
 - **A heated neck and shoulder wrap.** For chilly houses, long winter evenings and sore shoulders.
-- **A heated hand massager.** A small luxury at the end of the day.
 
 ## 2. Gifts that protect dignity
 
-- **Adult bibs.** This is the one our customers come back for again and again. A good bib keeps nice shirts clean at mealtime, no fuss, no embarrassment. One of our customers, a pipe smoker, says he tried *at least 25 different bibs* before finding ours. [Read more about choosing an adult bib](/blog/adult-bibs-guide/).
+- **Adult bibs.** This is the one our customers came back for again and again. A good bib keeps nice shirts clean at mealtime, no fuss, no embarrassment. One of our customers, a pipe smoker, says he tried *at least 25 different bibs* before finding ours. [Read more about choosing an adult bib](/blog/adult-bibs-guide/).
 - **Reading glasses in a style they like.** Bifocals for near and far, or a pair with a little flair.
 
 ## 3. Gifts that keep them safe and on track
@@ -29,7 +28,7 @@ Here’s how I think about gifts for the seniors in your life.
 - **A heated knee wrap.** Soothing warmth for stiff knees on cold mornings.
 - **A memory foam neck pillow.** For car trips, doctor waiting rooms and afternoon naps in the recliner.
 
-You’ll find all of these in my [holiday gift guide](/gifts/), straight from our SALT Online Store.
+You’ll find the ones we carry right now in my [holiday gift guide](/gifts/).
 
 ## 4. Gifts that carry their story forward
 

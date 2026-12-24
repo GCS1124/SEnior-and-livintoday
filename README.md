@@ -47,8 +47,8 @@ A chat helper on every page (bottom-right button, the header button and the home
 ## How the two websites connect
 
 - **Planners and books → Amazon** (trusted checkout and shipping): `BOOKS` in `src/data/site.ts`.
-- **Gifts and everyday helpers → SALT Online Store**: `GIFTS` in `src/data/site.ts` (adult bibs first, arthritis gloves, reading glasses, folding cane, hand warmer, calendar clock, card holder, pill organizer…). Product photos are in `public/images/shop/`.
-- **E-planners, e-greeting cards, e-wishes → SALT Online Store**: `EPRODUCTS`. Add new digital products there as they launch.
+- **Gifts and everyday helpers → SALT Online Store**: `GIFTS` in `src/data/site.ts` (reading glasses, neck pillow…). Items the store no longer sells carry `hidden: true` and stay off every page; delete it to bring one back. Product photos are in `public/images/shop/`.
+- **E-planners, e-greeting cards, e-wishes → SALT Online Store**: `EPRODUCTS`, all hidden since December 2026 because the store has no digital products. Add new ones there as they launch.
 - Every store link carries `utm_source=seniorandlivingtoday`, so the store's analytics show sales and visits that came from this site.
 
 ## Site map

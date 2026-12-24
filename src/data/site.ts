@@ -27,7 +27,6 @@ export const SITE = {
     store: 'https://www.saltonlinestore.com/',
     storeDigital: 'https://www.saltonlinestore.com/collections/digital-products',
     bookCall: 'https://calendly.com/seniorandlivingtoday/break-the-ice',
-    bookCall30: 'https://calendly.com/seniorandlivingtoday/30min',
     freePlanner: 'https://storage.googleapis.com/msgsndr/sbVe09zoUWLiPTabYb5A/media/68e8d5088367a0d2b72ca815.pdf',
     quiz: 'https://app.globalcreativeservices.us/widget/quiz/ruBJ8Z1K3m6P3McOkRkS',
     amazonAuthor: 'https://www.amazon.com/s?i=stripbooks&rh=p_27%3ACourtney%2BR%2BJones',
@@ -119,7 +118,6 @@ export const MENU: MenuItem[] = [
     href: '/gifts/', label: 'Shop', icon: '🛍️', match: ['/gifts/'],
     links: [
       { href: '/gifts/', label: 'Gift guide', note: 'Hand-picked from the SALT Online Store' },
-      { href: '/gifts/#instant', label: 'Instant-download e-planners' },
       { href: '/coupon-code/', label: 'Your $100 coupon code' },
       { href: 'https://www.saltonlinestore.com/', label: 'SALT Online Store', note: 'Browse every product', external: true },
     ],
@@ -280,29 +278,38 @@ const STORE = 'https://www.saltonlinestore.com';
 export const storeLink = (path: string, campaign = 'senior-site') =>
   `${STORE}${path}${path.includes('?') ? '&' : '?'}utm_source=seniorandlivingtoday&utm_medium=referral&utm_campaign=${campaign}`;
 
-export interface Product { key: string; name: string; why: string; handle: string; tag: string }
+// `hidden: true` takes an item off every page. Use it when the store no longer sells the item,
+// and delete it to bring the item back (check that the product link opens first).
+// Items hidden on 2026-12-24 returned "page not found" on the store.
+export interface Product { key: string; name: string; why: string; handle: string; tag: string; hidden?: boolean }
 
-export const GIFTS: Product[] = [
-  { key: 'bib-lattice', name: 'Mealtime Bibs with Crumb Catcher (3-Pack)', why: 'Waterproof and adjustable, with a pocket that catches crumbs before they hit your lap.', handle: '3pcs-lattice-pattern-adult-mealtime-bib-adjustable-waterproof-eldly-dining-bib-with-crumb-catcher-protector-disability-aid-apron', tag: 'Customer favorite' },
-  { key: 'neck-shawl', name: 'Heated Neck & Shoulder Wrap', why: 'Gentle warmth and massage for stiff necks and cold winter evenings.', handle: 'electric-neck-massager-vibration-shawl-9-levels-hot-compress-neck-winter-warm-back-tool-relax-brace-multi-functional-heating-pad', tag: 'Winter must-have' },
-  { key: 'hand-massager', name: 'Heated Hand Massager', why: 'Warm, gentle compression for tired, achy hands at the end of the day.', handle: 'hand-massager-for-arthritis-carpal-tunnel-heated-air-compression-5-air-compression-modes-kneading-massage-built-in-finger-stretching-gentle-heat-relaxing-hand-care-usb-rechargeable', tag: 'Comfort' },
-  { key: 'knee-heat', name: 'Heated Knee Wrap', why: 'A warm, soothing wrap for stiff knees. Plugs in or charges by USB.', handle: 'electric-knee-protection-heating-massager', tag: 'Warm & cozy' },
+const ALL_GIFTS: Product[] = [
+  { key: 'bib-lattice', name: 'Mealtime Bibs with Crumb Catcher (3-Pack)', why: 'Waterproof and adjustable, with a pocket that catches crumbs before they hit your lap.', handle: '3pcs-lattice-pattern-adult-mealtime-bib-adjustable-waterproof-eldly-dining-bib-with-crumb-catcher-protector-disability-aid-apron', tag: 'Customer favorite', hidden: true },
+  { key: 'neck-shawl', name: 'Heated Neck & Shoulder Wrap', why: 'Gentle warmth and massage for stiff necks and cold winter evenings.', handle: 'electric-neck-massager-vibration-shawl-9-levels-hot-compress-neck-winter-warm-back-tool-relax-brace-multi-functional-heating-pad', tag: 'Winter must-have', hidden: true },
+  { key: 'hand-massager', name: 'Heated Hand Massager', why: 'Warm, gentle compression for tired, achy hands at the end of the day.', handle: 'hand-massager-for-arthritis-carpal-tunnel-heated-air-compression-5-air-compression-modes-kneading-massage-built-in-finger-stretching-gentle-heat-relaxing-hand-care-usb-rechargeable', tag: 'Comfort', hidden: true },
+  { key: 'knee-heat', name: 'Heated Knee Wrap', why: 'A warm, soothing wrap for stiff knees. Plugs in or charges by USB.', handle: 'electric-knee-protection-heating-massager', tag: 'Warm & cozy', hidden: true },
   { key: 'glasses-bifocal', name: 'Bifocal Reading Glasses', why: 'Near and far in one pair, with lenses that darken outside.', handle: 'photochromic-bifocal-reading-glasses-clear-vision-both-far-and-near-wide-field-of-vision-tr-toughness-frame-unisex-model', tag: 'See clearly' },
   { key: 'glasses-catEye', name: 'Cat-Eye Reading Glasses', why: 'A little style for reading the paper and the recipe card.', handle: 'ladies-cat-eye-reading-eyeglasses-unisex-women-men-anti-blue-light-computer-far-sight-glasses-finished-presbyopia-eyewear-to-4-0', tag: 'For her' },
-  { key: 'calendar-clock', name: 'Large Day & Date Calendar Clock', why: 'Big, clear day, date and time, with up to 12 reminder alarms.', handle: '12-alarms-digital-led-calendar-clock-with-multi-languages-to-display-medicine-time-reminder-for-elder-home-desk-wall-decoration', tag: 'Stay on track' },
-  { key: 'card-holder', name: 'Hands-Free Playing Card Holder', why: 'Keeps card night going when fingers get tired.', handle: '2-pack-card-holders-for-playing-cards-playing-card-holder-for-adults-seniors-hands-free-card-game-holder-for-arthritis-litt', tag: 'Game night' },
+  { key: 'calendar-clock', name: 'Large Day & Date Calendar Clock', why: 'Big, clear day, date and time, with up to 12 reminder alarms.', handle: '12-alarms-digital-led-calendar-clock-with-multi-languages-to-display-medicine-time-reminder-for-elder-home-desk-wall-decoration', tag: 'Stay on track', hidden: true },
+  { key: 'card-holder', name: 'Hands-Free Playing Card Holder', why: 'Keeps card night going when fingers get tired.', handle: '2-pack-card-holders-for-playing-cards-playing-card-holder-for-adults-seniors-hands-free-card-game-holder-for-arthritis-litt', tag: 'Game night', hidden: true },
   { key: 'neck-pillow', name: 'Memory Foam Neck Pillow', why: 'Comfortable support for naps in the recliner, car trips and flights.', handle: 'u-shape-memory-foam-neck-pillow-snail-travel-neck-pillows-portable-cervical-vertebra-airplanes-noon-break-pillow-relax', tag: 'Travel & naps' },
   { key: 'glasses-retro', name: 'Retro Cat-Eye Readers', why: 'Full-frame reading glasses with a vintage look, from +1.0 to +3.5.', handle: 'chic-retro-cat-eye-reading-glasses-for-women-men-full-frame-fashion-glasses-decorative-daily-wear-1-0-to-3-5', tag: 'Memory lane style' },
 ];
 
-export const EPRODUCTS: Product[] = [
-  { key: 'e-medication', name: 'Medication & Health Tracker', why: 'Fillable PDF: every medicine, dose and doctor in one place.', handle: 'medication-record-health-information-tracker-fillable-pdf-bundle', tag: 'Instant download' },
-  { key: 'e-appointments', name: 'Medical Appointment Planner', why: 'Fillable PDF: questions to ask, answers you got, what’s next.', handle: 'medical-appointment-planner-fillable-pdf-bundle', tag: 'Instant download' },
-  { key: 'e-handoff', name: 'Caregiver Hand-Off Organizer', why: 'Fillable PDF for when another family member takes a shift.', handle: 'caregiver-handoff-family-care-organizer-fillable-pdf-bundle', tag: 'For caregivers' },
-  { key: 'e-carelog', name: 'Daily Care Log', why: 'Fillable PDF: meals, moods, meds and notes, day by day.', handle: 'daily-care-log-fillable-pdf-bundle', tag: 'For caregivers' },
-  { key: 'e-grief', name: 'Grief & Gentle Healing Journal', why: 'A kind, guided place to write through a loss.', handle: 'grief-gentle-healing-fillable-journal', tag: 'Journal' },
-  { key: 'e-clarity', name: 'Everyday Care & Clarity Planner', why: 'A simple fillable planner for seniors and caregivers.', handle: 'everyday-care-clarity-companion-fillable-senior-caregiver-planner', tag: 'Best value' },
+const ALL_EPRODUCTS: Product[] = [
+  { key: 'e-medication', name: 'Medication & Health Tracker', why: 'Fillable PDF: every medicine, dose and doctor in one place.', handle: 'medication-record-health-information-tracker-fillable-pdf-bundle', tag: 'Instant download', hidden: true },
+  { key: 'e-appointments', name: 'Medical Appointment Planner', why: 'Fillable PDF: questions to ask, answers you got, what’s next.', handle: 'medical-appointment-planner-fillable-pdf-bundle', tag: 'Instant download', hidden: true },
+  { key: 'e-handoff', name: 'Caregiver Hand-Off Organizer', why: 'Fillable PDF for when another family member takes a shift.', handle: 'caregiver-handoff-family-care-organizer-fillable-pdf-bundle', tag: 'For caregivers', hidden: true },
+  { key: 'e-carelog', name: 'Daily Care Log', why: 'Fillable PDF: meals, moods, meds and notes, day by day.', handle: 'daily-care-log-fillable-pdf-bundle', tag: 'For caregivers', hidden: true },
+  { key: 'e-grief', name: 'Grief & Gentle Healing Journal', why: 'A kind, guided place to write through a loss.', handle: 'grief-gentle-healing-fillable-journal', tag: 'Journal', hidden: true },
+  { key: 'e-clarity', name: 'Everyday Care & Clarity Planner', why: 'A simple fillable planner for seniors and caregivers.', handle: 'everyday-care-clarity-companion-fillable-senior-caregiver-planner', tag: 'Best value', hidden: true },
 ];
+
+export const GIFTS = ALL_GIFTS.filter((p) => !p.hidden);
+export const EPRODUCTS = ALL_EPRODUCTS.filter((p) => !p.hidden);
+// E-planner sections and links only show while at least one is on sale. If they come back,
+// also add '/gifts/#instant' to the Shop menu above and mention them again in the FAQ and AskSalt.
+export const HAS_EPRODUCTS = EPRODUCTS.length > 0;
 
 // ---------- Find help near you ----------
 // Trusted, free directories. {zip} is replaced with the visitor's ZIP code where supported.

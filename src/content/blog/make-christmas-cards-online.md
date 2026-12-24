@@ -85,10 +85,6 @@ Live too far away? Do it over a video call. Have them color on their end, you co
 
 After the presents are opened, use the same card maker for **thank-you cards**. Just pick "Thank you" instead. A thank-you with a photo of the grandbaby wearing the sweater you knitted? That's a keeper.
 
-## Want something ready-made?
-
-No time this year? I understand. There are ready-made **e-cards and e-wishes** at the [SALT Online Store](https://www.saltonlinestore.com/collections/digital-products?utm_source=seniorandlivingtoday&utm_medium=referral&utm_campaign=blog-christmas-cards). You can send them instantly.
-
 ## More holiday help from me
 
 - [How to make your own greeting card online](/blog/make-your-own-greeting-card-online/), with every button explained

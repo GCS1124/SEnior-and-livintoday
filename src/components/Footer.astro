@@ -1,5 +1,5 @@
 ---
-import { SITE, SERVICES } from '../data/site';
+import { SITE, SERVICES, HAS_EPRODUCTS } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="wrap grid cols">
@@ -46,7 +46,7 @@ import { SITE, SERVICES } from '../data/site';
         <li><a href="/planners/">All planners</a></li>
         <li><a href="/books/living-legacy-planner/">The Living Legacy Planner</a></li>
         <li><a href="/gifts/">Holiday gifts</a></li>
-        <li><a href="/planners/#e-planners">E-planners</a></li>
+        {HAS_EPRODUCTS && <li><a href="/planners/#e-planners">E-planners</a></li>}
         <li><a href={SITE.links.store} rel="noopener">SALT Online Store</a></li>
         <li><a href="/coupon-code/">Your $100 coupon code</a></li>
         <li><a href="/about/">About Courtney</a></li>
