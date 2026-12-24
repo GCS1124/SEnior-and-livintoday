@@ -27,7 +27,6 @@ export const SITE = {
     store: 'https://www.saltonlinestore.com/',
     storeDigital: 'https://www.saltonlinestore.com/collections/digital-products',
     bookCall: 'https://calendly.com/seniorandlivingtoday/break-the-ice',
-    bookCall30: 'https://calendly.com/seniorandlivingtoday/30min',
     freePlanner: 'https://storage.googleapis.com/msgsndr/sbVe09zoUWLiPTabYb5A/media/68e8d5088367a0d2b72ca815.pdf',
     quiz: 'https://app.globalcreativeservices.us/widget/quiz/ruBJ8Z1K3m6P3McOkRkS',
     amazonAuthor: 'https://www.amazon.com/s?i=stripbooks&rh=p_27%3ACourtney%2BR%2BJones',
