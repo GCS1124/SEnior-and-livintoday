@@ -15,7 +15,7 @@ import WorkWithUsBand from '../components/WorkWithUsBand.astro';
 import BibSpotlight from '../components/BibSpotlight.astro';
 import Book3D from '../components/Book3D.astro';
 import LookInside from '../components/LookInside.astro';
-import { SITE, SERVICES, BOOKS, VIDEOS, GIFTS, RELICS, REVIEWS, MEMORY_LINKS, storeLink } from '../data/site';
+import { SITE, SERVICES, BOOKS, VIDEOS, GIFTS, HAS_EPRODUCTS, RELICS, REVIEWS, MEMORY_LINKS, storeLink } from '../data/site';
 import { COLORING } from '../data/coloring';
 import { EDITIONS } from '../data/planners';
 import { faqSchema } from '../data/schema';
@@ -65,7 +65,7 @@ const courses = [
 const faqs = [
   { q: 'What is Senior and Living Today?', a: 'A friendly, one-stop place for adults 55+ and the people who care for them, founded by Courtney Jones, the caregiver’s caregiver. You’ll find practical advice and videos, a finder for doctors, lawyers and Medicare help, planners, holiday gifts, games, and one-on-one help when you want it.' },
   { q: 'Is this medical or legal advice?', a: 'No. S.A.L.T. offers guidance, organization and support. For medical, legal or financial decisions, we help you find and prepare for the right professional.' },
-  { q: 'Where do I buy the planners and gifts?', a: 'Courtney’s printed planners and books are on Amazon. Gifts, everyday helpers and fillable e-planners are at our own SALT Online Store.' },
+  { q: 'Where do I buy the planners and gifts?', a: 'Courtney’s printed planners and books are on Amazon. Gifts and everyday helpers are at our own SALT Online Store.' },
   { q: 'Is the Ask S.A.L.T. helper a real person?', a: 'Ask S.A.L.T. is an AI helper that points you to the right information and pages. When you want a real person, call (888) 416-4264 or book a free call with Courtney.' },
 ];
 ---
@@ -161,7 +161,7 @@ const faqs = [
         <div class="h-plan-more">
           <a class="btn btn-primary" href="/books/living-legacy-planner/">Explore the Living Legacy Planner</a>
           <a class="btn btn-outline" href="/planners/">Compare the planners</a>
-          <a class="btn btn-outline" href="/gifts/#instant">Instant-download e-planners</a>
+          {HAS_EPRODUCTS && <a class="btn btn-outline" href="/gifts/#instant">Instant-download e-planners</a>}
         </div>
       </div>
     </section>
@@ -351,7 +351,7 @@ const faqs = [
         <div class="h-head">
           <p class="h-kicker">The SALT Online Store · 🎄 The season of giving</p>
           <h2 class="h-display" id="shop-title">Holiday gift ideas for the seniors you love</h2>
-          <p class="h-lead">Adult bibs with crumb catchers, heated neck wraps, reading glasses, a big calendar clock. Hand-picked from our own SALT Online Store.</p>
+          <p class="h-lead">Reading glasses, a memory foam neck pillow and other everyday comforts. Hand-picked from our own SALT Online Store.</p>
         </div>
         <ProductGrid items={GIFTS.slice(0, 8)} campaign="home-holiday" />
         <div class="btn-row">

@@ -36,8 +36,6 @@ That’s the point: the right bib simply lets you get on with your day.
 - **Keep a few on hand** so one is always clean.
 - **Wear one yourself** at the next spaghetti dinner. It makes it normal for everyone.
 
-## Shop our adult bibs
+## Where to find one
 
-- [Mealtime Bibs with Crumb Catcher (3-Pack)](https://www.saltonlinestore.com/products/3pcs-lattice-pattern-adult-mealtime-bib-adjustable-waterproof-eldly-dining-bib-with-crumb-catcher-protector-disability-aid-apron?utm_source=seniorandlivingtoday&utm_medium=referral&utm_campaign=blog): waterproof, adjustable, with a pocket that catches crumbs (and ashes). Three in a pack, so one is always clean.
-
-They’re in my [holiday gift guide](/gifts/) and available from our SALT Online Store. A thoughtful, practical gift that gets used every single day.
+Our own adult bibs are not available in the SALT Online Store right now. Use the checklist above to compare the ones you find elsewhere, and see my [holiday gift guide](/gifts/) for other practical gifts that get used every single day.

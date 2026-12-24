@@ -29,7 +29,7 @@ Here’s how I think about gifts for the seniors in your life.
 - **A heated knee wrap.** Soothing warmth for stiff knees on cold mornings.
 - **A memory foam neck pillow.** For car trips, doctor waiting rooms and afternoon naps in the recliner.
 
-You’ll find all of these in my [holiday gift guide](/gifts/), straight from our SALT Online Store.
+You’ll find the ones we carry right now in my [holiday gift guide](/gifts/).
 
 ## 4. Gifts that carry their story forward
 

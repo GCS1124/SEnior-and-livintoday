@@ -6,20 +6,20 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import BibSpotlight from '../components/BibSpotlight.astro';
 import StoreStory from '../components/StoreStory.astro';
-import { SITE, GIFTS, EPRODUCTS, BOOKS, storeLink } from '../data/site';
+import { SITE, GIFTS, EPRODUCTS, HAS_EPRODUCTS, BOOKS, storeLink } from '../data/site';
 import { faqSchema } from '../data/schema';
 
 const crumbs = [{ name: 'Holiday Gifts for Seniors', href: '/gifts/' }];
 const faqs = [
-  { q: 'What do you buy a senior who says they don’t need anything?', a: 'Think comfort, safety and connection: an adult bib with a crumb catcher, a heated neck wrap or hand massager, a large calendar clock, reading glasses, or a planner that helps them get their wishes and memories written down. And time together is the best gift of all.' },
+  { q: 'What do you buy a senior who says they don’t need anything?', a: 'Think comfort, safety and connection: reading glasses, a comfortable neck pillow, or a planner that helps them get their wishes and memories written down. And time together is the best gift of all.' },
   { q: 'Where do these gifts ship from?', a: 'Comfort and everyday items come from our own SALT Online Store. Courtney’s printed planners and books are sold on Amazon, so you get Amazon’s shipping and returns.' },
-  { q: 'Do you have gifts I can send instantly?', a: 'Yes. Our fillable PDF planners and journals are instant downloads from the SALT Online Store, and more e-planners and e-cards are on the way.' },
+  ...(HAS_EPRODUCTS ? [{ q: 'Do you have gifts I can send instantly?', a: 'Yes. Our fillable PDF planners and journals are instant downloads from the SALT Online Store, and more e-planners and e-cards are on the way.' }] : []),
 ];
 const itemList = { '@type': 'ItemList', name: 'Holiday gifts for seniors', itemListElement: GIFTS.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `https://www.saltonlinestore.com/products/${g.handle}` })) };
 ---
 <Base
   title="Holiday Gifts for Seniors & Elderly Parents"
-  description="Holiday gifts for seniors picked by Courtney Jones: adult bibs, heated neck and hand massagers, reading glasses, a calendar clock, planners and instant e-planners."
+  description="Holiday gifts for seniors picked by Courtney Jones: reading glasses, a memory foam neck pillow, printed planners and books, plus gift ideas that aren’t in a box."
   breadcrumbs={crumbs}
   schema={[faqSchema(faqs), itemList]}
 >
@@ -32,7 +32,7 @@ const itemList = { '@type': 'ItemList', name: 'Holiday gifts for seniors', itemL
     <nav class="jump" aria-label="Jump to">
       <a href="#comfort">🧣 Warm &amp; comfy</a>
       <a href="#planners">📘 Planners (Amazon)</a>
-      <a href="#instant">⚡ Instant downloads</a>
+      {HAS_EPRODUCTS && <a href="#instant">⚡ Instant downloads</a>}
       <a href="#our-story">💛 Our story &amp; $100 coupon</a>
     </nav>
   </PageHero>
@@ -43,7 +43,7 @@ const itemList = { '@type': 'ItemList', name: 'Holiday gifts for seniors', itemL
     <div class="wrap">
       <span class="kicker">From our SALT Online Store</span>
       <h2>Comfort, safety &amp; everyday helpers</h2>
-      <p class="lead">Bibs, heated wraps, reading glasses, a calendar clock, and a few little things that make a big difference.</p>
+      <p class="lead">Reading glasses, a neck pillow and other little things that make a big difference.</p>
       <ProductGrid items={GIFTS} campaign="holiday-gift-guide" />
       <div class="btn-row"><a class="btn btn-berry" href={storeLink('/collections/gifts-for-seniors', 'holiday-gift-guide')} rel="noopener" target="_blank">Shop Now: more gifts for seniors ↗</a><a class="btn btn-primary" href={storeLink('/', 'holiday-gift-guide')} rel="noopener" target="_blank">Shop more at www.saltonlinestore.com ↗</a></div>
     </div>
@@ -68,7 +68,7 @@ const itemList = { '@type': 'ItemList', name: 'Holiday gifts for seniors', itemL
     </div>
   </section>
 
-  <section class="section" id="instant">
+  {HAS_EPRODUCTS && <section class="section" id="instant">
     <div class="wrap">
       <span class="kicker">Last-minute? No problem.</span>
       <h2>Instant-download e-planners &amp; journals</h2>
@@ -76,7 +76,7 @@ const itemList = { '@type': 'ItemList', name: 'Holiday gifts for seniors', itemL
       <ProductGrid items={EPRODUCTS} campaign="e-planners"  />
       <div class="btn-row"><a class="btn btn-green" href={storeLink('/collections/digital-products', 'e-planners')} rel="noopener" target="_blank">Shop Now: all digital products ↗</a></div>
     </div>
-  </section>
+  </section>}
 
   <section class="section section-dark">
     <div class="wrap narrow">

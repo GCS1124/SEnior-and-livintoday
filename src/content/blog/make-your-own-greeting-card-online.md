@@ -65,10 +65,6 @@ Make **this year's holiday card** with a family photo, then print a stack for th
 
 And here's a good one: **make a card with the grandkids.** Let them pick the stickers while you write the message. Or have them color a picture in our [online coloring book](/games/#color) first, then send that along too. Grandparents love getting mail just as much as the kids do.
 
-## If you'd rather buy one ready-made
-
-That's fine too. We've got **e-cards, e-wishes and printable planners** at the [SALT Online Store](https://www.saltonlinestore.com/collections/digital-products?utm_source=seniorandlivingtoday&utm_medium=referral&utm_campaign=blog-greeting-cards).
-
 ## If something's not working
 
 - **Words too small?** On a computer, hold **Ctrl** and press **+** (on a Mac it's **Command** and **+**). On a phone or tablet, spread two fingers apart on the screen.

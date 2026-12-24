@@ -5,7 +5,7 @@ import Photo from '../../components/Photo.astro';
 import Video from '../../components/Video.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { SITE } from '../../data/site';
+import { SITE, HAS_EPRODUCTS } from '../../data/site';
 import { faqSchema, serviceSchema } from '../../data/schema';
 
 const path = '/services/caregiver-support/';
@@ -63,7 +63,7 @@ const faqs = [
     <div class="wrap narrow">
       <h2>Tools caregivers tell me they use</h2>
       <ul class="checklist">
-        <li><a href={SITE.links.storeDigital} rel="noopener">Caregiver printables</a>: daily care log, medication tracker, appointment planner, family hand-off organizer.</li>
+        {HAS_EPRODUCTS && <li><a href={SITE.links.storeDigital} rel="noopener">Caregiver printables</a>: daily care log, medication tracker, appointment planner, family hand-off organizer.</li>}
         <li><a href="/resources/final-arrangements-discussion-guide/">The 10-point final arrangements discussion guide</a>.</li>
         <li><a href="/blog/its-okay-to-ask-for-help/">Your “who to call” list</a>, because nobody knows everything.</li>
       </ul>

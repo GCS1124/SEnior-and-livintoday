@@ -196,12 +196,12 @@
     {
       "source": "/collections",
       "destination": "https://www.saltonlinestore.com/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/collections/(.*)",
       "destination": "https://www.saltonlinestore.com/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/blogs/(.*)",

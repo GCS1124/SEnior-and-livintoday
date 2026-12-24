@@ -53,7 +53,7 @@ Use this checklist:
 
 ## Step 3: Write it down, and keep it updated
 
-You can use a binder, a folder or a fillable PDF. Or use **[The Living Legacy Planner](/books/living-legacy-planner/)**, the book I wrote for exactly this. It has a place for every item above, plus room for memories and wishes. Readers tell me it’s large, sturdy and easy to write in, even with shaky hands. For caregivers, our fillable [medication tracker and caregiver hand-off organizer](/planners/#e-planners) are instant downloads.
+You can use a binder, a folder or a fillable PDF. Or use **[The Living Legacy Planner](/books/living-legacy-planner/)**, the book I wrote for exactly this. It has a place for every item above, plus room for memories and wishes. Readers tell me it’s large, sturdy and easy to write in, even with shaky hands.
 
 ## Step 4: Tell the right people where it is
 
