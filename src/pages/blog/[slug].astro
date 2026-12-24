@@ -5,6 +5,7 @@ import Photo from '../../components/Photo.astro';
 import Video from '../../components/Video.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection, render } from 'astro:content';
+import StorePicks from '../../components/StorePicks.astro';
 import Faq from '../../components/Faq.astro';
 import { articleSchema, faqSchema } from '../../data/schema';
 import { SITE, VIDEOS } from '../../data/site';
@@ -85,6 +86,7 @@ if (d.faqs.length) schema.push(faqSchema(d.faqs));
       )}
     </div>
   </article>
+  <StorePicks id={post.id} />
   {d.faqs.length > 0 && <Faq items={d.faqs} title="Quick answers" />}
   {more.length > 0 && (
     <section class="section section-cream">
