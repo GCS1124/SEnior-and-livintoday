@@ -160,9 +160,64 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
         <script is:inline define:vars={{ id: SITE.ga4Id, notFound }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          // define:vars wraps this script in a function, so expose gtag globally
+          // (the partner forms and the conversion events below call window.gtag).
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', id, notFound ? { send_page_view: false } : {});
           if (notFound) gtag('event', 'page_not_found');
+        </script>
+        <script is:inline>
+          // Conversion events for reporting (mark them as key events in GA4).
+          // No names, emails or other personal details are ever sent.
+          (function () {
+            var send = function (name, params) { try { window.gtag && window.gtag('event', name, params || {}); } catch (e) { /* ignore */ } };
+            var page = location.pathname;
+
+            // 1. Clicks to buy: Amazon book listings and the SALT Online Store.
+            document.addEventListener('click', function (ev) {
+              var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+              if (!a) return;
+              var u;
+              try { u = new URL(a.href, location.href); } catch (e) { return; }
+              var host = u.hostname.replace(/^www\./, '');
+              var label = (a.textContent || '').trim().slice(0, 80);
+              if (host === 'amazon.com' || host === 'amzn.to') {
+                var asin = (u.pathname.match(/\/dp\/([A-Z0-9]{10})/i) || [])[1] || '';
+                send('book_click_amazon', { asin: asin, link_text: label, page_path: page });
+              } else if (host === 'saltonlinestore.com') {
+                var handle = (u.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || '';
+                send('store_click', { product_handle: handle, store_path: u.pathname, link_text: label, page_path: page });
+              } else if (u.origin === location.origin && /\/downloads\/.+\.pdf$/i.test(u.pathname)) {
+                send('sample_download', { file_path: u.pathname, page_path: page });
+              }
+            }, { capture: true });
+
+            // 2. Successful sign-ups and inquiries (read from the site's own form endpoints).
+            var LEADS = { '/api/partner': 'partner', '/api/partner-wholesale': 'partner-wholesale', '/api/military-wholesale': 'military-wholesale', '/api/work-with-us': 'work-with-us', '/api/course-interest': 'course-interest' };
+            var origFetch = window.fetch;
+            if (!origFetch) return;
+            window.fetch = function (input, init) {
+              var p = origFetch.apply(this, arguments);
+              try {
+                var url = new URL(typeof input === 'string' ? input : input.url, location.href);
+                if (url.origin !== location.origin || !init || (init.method || 'GET').toUpperCase() !== 'POST') return p;
+                var path = url.pathname.replace(/\/$/, '');
+                var body = {};
+                try { body = JSON.parse(init.body || '{}'); } catch (e) { body = {}; }
+                p.then(function (r) {
+                  if (!r || !r.ok) return;
+                  if (path === '/api/register') {
+                    if (body.event === 'game_won') send('game_win', { source: body.source || '', page_path: page });
+                    else send('sign_up', { method: body.source || 'website', marketing_opt_in: !!body.marketing, page_path: page });
+                  } else if (LEADS[path]) {
+                    send('generate_lead', { lead_type: LEADS[path], page_path: page });
+                  }
+                }).catch(function () { /* ignore */ });
+              } catch (e) { /* ignore */ }
+              return p;
+            };
+          })();
         </script>
       </>
     )}
