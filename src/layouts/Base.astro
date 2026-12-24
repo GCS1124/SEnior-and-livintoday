@@ -6,6 +6,7 @@ import AskSalt from '../components/AskSalt.astro';
 import Motion from '../components/Motion.astro';
 import Celebration from '../components/Celebration.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
+import ClickTracking from '../components/ClickTracking.astro';
 import { SITE } from '../data/site';
 
 interface Crumb { name: string; href: string }
@@ -20,6 +21,7 @@ interface Props {
   schema?: Record<string, unknown>[]; // extra JSON-LD nodes for this page
   publishedTime?: string;
   modifiedTime?: string;
+  notFound?: boolean;         // the 404 page: counted in Google Analytics as `page_not_found`, not as a page view
   standalone?: boolean;       // landing pages: no site header, newsletter, footer, Ask S.A.L.T. or site scripts
 }
 
@@ -34,6 +36,7 @@ const {
   schema = [],
   publishedTime,
   modifiedTime,
+  notFound = false,
   standalone = false,
 } = Astro.props;
 
@@ -154,11 +157,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
     {SITE.ga4Id && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
-        <script is:inline define:vars={{ id: SITE.ga4Id }}>
+        <script is:inline define:vars={{ id: SITE.ga4Id, notFound }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', id);
+          gtag('config', id, notFound ? { send_page_view: false } : {});
+          if (notFound) gtag('event', 'page_not_found');
         </script>
       </>
     )}
@@ -178,5 +182,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
         <Celebration />
       </>
     )}
+    {SITE.ga4Id && <ClickTracking />}
   </body>
 </html>

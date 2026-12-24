@@ -13,6 +13,8 @@ import { EDITIONS } from '../../data/planners';
 import { bookSchema, faqSchema } from '../../data/schema';
 
 const path = '/books/living-legacy-planner/';
+// The hero's order button goes to the same edition the preview opens on (the color edition's main listing).
+const heroBuy = EDITIONS.find((e) => e.key === 'second')!.buy[0];
 const crumbs = [{ name: 'Planners', href: '/planners/' }, { name: 'The Living Legacy Planner', href: path }];
 const description = 'The Living Legacy Planner by Courtney Jones in three editions: the original, the full-color 2nd Edition and the Military Edition. Look inside free.';
 const faqs = [
@@ -39,7 +41,8 @@ const faqs = [
   >
     <div class="btn-row">
       <a class="btn btn-primary" href="#look-inside">📖 Read Now</a>
-      <a class="btn btn-berry" href="#editions">Compare the 3 editions</a>
+      <a class="btn btn-berry" href={heroBuy.url} target="_blank" rel="noopener">🛒 Order the Color Edition ↗</a>
+      <a class="btn btn-outline" href="#editions">Compare the 3 editions</a>
     </div>
   </PageHero>
 

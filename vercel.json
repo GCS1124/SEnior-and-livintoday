@@ -179,6 +179,36 @@
       "permanent": true
     },
     {
+      "source": "/products/((?!.*restraint).*(?:reading-glasses|multifocal).*)",
+      "destination": "https://www.saltonlinestore.com/collections/reading-glasses",
+      "permanent": false
+    },
+    {
+      "source": "/products/((?!.*restraint).*(?:arthritis|adult-bib|magnif|hearing-aid|can-opener|bottle-opener).*)",
+      "destination": "https://www.saltonlinestore.com/collections/senior-living-solutions",
+      "permanent": false
+    },
+    {
+      "source": "/products/((?!.*restraint).*(?:cookware|pots-and-pans|kitchen|pot-lid|food-tong).*)",
+      "destination": "https://www.saltonlinestore.com/collections/kitchen-gadgets",
+      "permanent": false
+    },
+    {
+      "source": "/collections",
+      "destination": "https://www.saltonlinestore.com/",
+      "permanent": true
+    },
+    {
+      "source": "/collections/(.*)",
+      "destination": "https://www.saltonlinestore.com/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/(.*)",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
       "source": "/product/(.*)",
       "destination": "https://www.saltonlinestore.com/",
       "permanent": true
